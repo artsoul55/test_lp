@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MICHI's profile | Official Fan Site</title>
+    <!-- Google Fonts: 華やかさと読みやすさを両立 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            --soft-pink: #ffdae9;
+            --accent-pink: #ff85b2;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #ffffff;
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* 画像のような背景のボケ感を再現 */
+        .bg-gradient-blur {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(251, 194, 235, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(166, 193, 238, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 218, 233, 0.3) 0%, transparent 60%);
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(251, 194, 235, 0.6);
+        }
+
+        /* アニメーション */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* モーダルスタイル */
+        #thank-you-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient-blur"></div>
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="serif text-2xl font-bold tracking-tighter text-gray-800">MICHI</div>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+            <a href="#about" class="hover:text-pink-400 transition">About</a>
+            <a href="#favorites" class="hover:text-pink-400 transition">Favorites</a>
+            <a href="#contact" class="hover:text-pink-400 transition">Contact</a>
+        </nav>
+    </header>
+
+    <main class="pt-32 pb-20 px-6">
+        
+        <!-- Hero Section -->
+        <section class="max-w-4xl mx-auto text-center mb-32 fade-in">
+            <p class="serif italic text-pink-400 text-xl mb-2">My Profile</p>
+            <h1 class="serif text-6xl md:text-8xl font-bold mb-6 leading-tight">
+                MICHI <br><span class="text-gray-700">Official</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 tracking-widest">
+                ハッピーもスイーツも🎵モリモリくらいがちょうどいい！✨
+            </p>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="max-w-5xl mx-auto mb-32 fade-in">
+            <div class="glass-card p-8 md:p-12 flex flex-col md:flex-row items-center gap-12">
+                <div class="w-64 h-64 flex-shrink-0 overflow-hidden rounded-3xl shadow-xl">
+                    <!-- ユーザー提供の画像を使用 -->
+                    <img src="image_6a849c.jpg" alt="MICHI" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400x400?text=MICHI'">
+                </div>
+                <div>
+                    <h2 class="serif text-3xl font-bold mb-4 flex items-center">
+                        About <span class="text-blue-300 ml-2">Me</span>
+                    </h2>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">MICHI（ミチ）</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        ハッピーもスイーツも🎵モリモリくらいがちょうどいい！✨<br>
+                        私の好きなものや、日々の「癒し」を紹介するサイトです。<br>
+                        ゆっくりしていってくださいね！
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="max-w-5xl mx-auto mb-32 fade-in">
+            <h2 class="serif text-4xl text-center font-bold mb-16">
+                My <span class="text-blue-300">Favorites</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Favorite 1 -->
+                <div class="glass-card p-8 hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4">🍚</div>
+                    <h3 class="text-xl font-bold mb-3">デカ盛りグルメ</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        美味しいものは、お腹いっぱい食べるのが正義！お台場の食べ歩きも、全制覇が基本です。
+                    </p>
+                </div>
+                <!-- Favorite 2 -->
+                <div class="glass-card p-8 hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4">💅</div>
+                    <h3 class="text-xl font-bold mb-3">キラキラネイル</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        指先が可愛いと、スマホをいじってるだけでもテンションが爆上がりするんだよね。
+                    </p>
+                </div>
+                <!-- Favorite 3 -->
+                <div class="glass-card p-8 hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl mb-4">🌉</div>
+                    <h3 class="text-xl font-bold mb-3">レインボーブリッジの夜景</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        どんなに悩みごとがあっても、明日も自分らしくいこう！って思える大切な場所です。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="max-w-3xl mx-auto fade-in">
+            <h2 class="serif text-4xl text-center font-bold mb-4">
+                Fan <span class="text-pink-300">Letter</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-12">感想やメッセージをお待ちしています！</p>
+            
+            <form id="fan-letter-form" class="glass-card p-8 md:p-12">
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Name</label>
+                    <input type="text" name="name" required placeholder="お名前" 
+                        class="w-full px-4 py-3 rounded-xl border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-pink-300 transition outline-none">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+                    <input type="email" name="email" required placeholder="メールアドレス" 
+                        class="w-full px-4 py-3 rounded-xl border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-pink-300 transition outline-none">
+                </div>
+                <div class="mb-8">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Message</label>
+                    <textarea name="message" required rows="5" placeholder="ミチへのメッセージを書いてね！" 
+                        class="w-full px-4 py-3 rounded-xl border-none ring-1 ring-gray-200 focus:ring-2 focus:ring-pink-300 transition outline-none"></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="w-full py-4 rounded-full text-white font-bold text-lg btn-gradient">
+                    Send Fan Letter
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 text-gray-400 text-xs">
+        <p>&copy; 2024 MICHI Official. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Thank You Modal -->
+    <div id="thank-you-modal">
+        <div class="glass-card p-10 max-w-sm w-full text-center mx-6">
+            <div class="text-5xl mb-4">💌</div>
+            <h2 class="serif text-2xl font-bold mb-4">Thank You!</h2>
+            <p class="text-gray-600 mb-8">
+                メッセージ届いたよ！<br>
+                ミチが大切に読ませてもらうね。
+            </p>
+            <button onclick="closeModal()" class="px-8 py-2 rounded-full border border-pink-300 text-pink-400 hover:bg-pink-50 transition">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // スクロール時のフェードインアニメーション
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // フォーム送信処理
+        const form = document.getElementById('fan-letter-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const modal = document.getElementById('thank-you-modal');
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbzgUWmWn_TsJJa9xU05jp0VDnIry78xi1NoVfogDH50w48RCOYvEcn2H2fPxE_1jerB/exec';
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // ボタンを無効化して送信中を表示
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Sending...';
+            submitBtn.style.opacity = '0.7';
+
+            const formData = new FormData(form);
+            
+            try {
+                // GASへのPOST送信（No-corsの場合は応答が不透明なため注意が必要ですが、通常はfetchを利用）
+                const response = await fetch(GAS_URL, {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors' // GAS側のCORS設定による
+                });
+
+                // 送信完了の演出
+                showModal();
+                form.reset();
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('送信に失敗しました。時間をおいて再度お試しください。');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Send Fan Letter';
+                submitBtn.style.opacity = '1';
+            }
+        });
+
+        function showModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
